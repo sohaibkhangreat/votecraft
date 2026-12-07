@@ -2,7 +2,7 @@
   <div class="container">
     <%=
       link_to get_url_for_logo, class: "brand#{@tenant_setting.logo_links_to == 'nothing' ? ' brandDisabled' : ''}", tabindex: @tenant_setting.logo_links_to == 'nothing' ? -1 : 0 do
-        app_name = content_tag :span, @tenant.site_name
+        app_name = content_tag(:span, raw('<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://w3.org" style="margin-right:8px;vertical-align:-4px;"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="2.2"/><path d="M8 13.5L12 9L16 13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/></svg>') + @tenant.site_name)
         logo = image_tag(@tenant.site_logo ? @tenant.site_logo : "", class: 'logo', skip_pipeline: true)
 
         if @tenant_setting.brand_display == "name_and_logo"

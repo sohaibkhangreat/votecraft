@@ -15,12 +15,18 @@
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
 
     <%= favicon_link_tag asset_path('favicon.png') %>
-  </head>
+    <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script>
+    (function() {
+      const saved = localStorage.getItem("vc-theme") || "light";
+      document.documentElement.setAttribute("data-theme", saved);
+    })();
+  </script>
+</head>
 
   <body>
-    <% if @tenant and not @tenant.tenant_billing.has_active_subscription? and (user_signed_in? and current_user.owner?) %>
-      <%= render 'layouts/no_active_subscription_banner' %>
-    <% end %>
 
     <% if Rails.application.multi_tenancy? && @tenant && @tenant.subdomain == "feedback" %>
       <%= render 'layouts/promo_banner' %>
@@ -45,5 +51,26 @@
     <% if params[:tour] == 'true' && user_signed_in? && current_user.admin? %>
       <%= react_component('Tour/Tour', { userFullName: current_user.full_name }) %>
     <% end %>
-  </body>
+    <button id="vc-theme-toggle" aria-label="Toggle theme" style="position:fixed;bottom:20px;right:20px;z-index:9999;padding:8px 14px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.2s ease;">
+    <span id="vc-theme-icon">☾</span> <span id="vc-theme-label">Dark</span>
+  </button>
+  <script>
+    (function() {
+      const btn = document.getElementById("vc-theme-toggle");
+      const icon = document.getElementById("vc-theme-icon");
+      const label = document.getElementById("vc-theme-label");
+      function sync(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        localStorage.setItem("vc-theme", theme);
+        icon.textContent = theme === "dark" ? "☀" : "☾";
+        label.textContent = theme === "dark" ? "Light" : "Dark";
+      }
+      sync(localStorage.getItem("vc-theme") || "light");
+      btn.addEventListener("click", function() {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        sync(next);
+      });
+    })();
+  </script>
+</body>
 </html>

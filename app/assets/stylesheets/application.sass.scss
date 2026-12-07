@@ -20,7 +20,6 @@
 @import 'components/LikeButton';
 @import 'components/Post';
 @import 'components/Roadmap';
-@import 'components/Billing';
 
 /* Site Settings Components */
 @import 'components/SiteSettings';
@@ -36,3 +35,224 @@
 /* Moderation Components */
 @import 'components/Moderation/Feedback';
 @import 'components/Moderation/Users';
+/* =========================================================
+   VOTECRAFT — CONTRAST-FIXED MINIMALIST MONOCHROME SYSTEM
+   ========================================================= */
+:root, [data-theme="light"] {
+  --vc-bg: #fafafa;
+  --vc-surface: #ffffff;
+  --vc-surface-subtle: #f4f4f5;
+  --vc-border: #e4e4e7;
+  --vc-border-hover: #71717a;
+  --vc-text: #09090b;
+  --vc-text-muted: #52525b;
+  --vc-accent: #09090b;
+  --vc-accent-fg: #ffffff;
+  --vc-accent-hover: #27272a;
+  --vc-glass: rgba(255, 255, 255, 0.88);
+  --vc-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] {
+  --vc-bg: #09090b;
+  --vc-surface: #121215;
+  --vc-surface-subtle: #1e1e22;
+  --vc-border: #27272a;
+  --vc-border-hover: #52525b;
+  --vc-text: #fafafa;
+  --vc-text-muted: #a1a1aa;
+  --vc-accent: #fafafa;
+  --vc-accent-fg: #09090b;
+  --vc-accent-hover: #e4e4e7;
+  --vc-glass: rgba(18, 18, 21, 0.88);
+  --vc-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  background-color: var(--vc-bg) !important;
+  color: var(--vc-text) !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.011em;
+}
+
+/* 1. Sticky Frosted-Glass Navbar & High-Contrast Links */
+.navbar, header, .header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  background-color: var(--vc-glass) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid var(--vc-border) !important;
+  box-shadow: none !important;
+}
+
+.navbar a, header a, .header a, .nav-link, .dropdown-toggle, .headerLink, .headerLinkActive {
+  color: var(--vc-text-muted) !important;
+  font-weight: 500 !important;
+  font-size: 0.85rem !important;
+  transition: color 0.15s ease !important;
+}
+
+.navbar a:hover, header a:hover, .nav-link.active, .headerLinkActive, .navbar-brand, .headerBrand, .dropdown-toggle:hover {
+  color: var(--vc-text) !important;
+}
+
+.navbar-brand, .headerBrand {
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  letter-spacing: -0.03em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+/* 2. Cards, Containers & Empty-State Text Contrast */
+.card, .postContainer, .boardSidebar, .sidebarBox, .box, .modal-content, .dropdown-menu, .postListByPostStatus {
+  background-color: var(--vc-surface) !important;
+  border: 1px solid var(--vc-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--vc-shadow) !important;
+  color: var(--vc-text) !important;
+}
+
+.postContainer:hover {
+  border-color: var(--vc-border-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* Fix dark-on-dark empty text ("There are no posts") & subtitles */
+p, span, div, label, small, .postDescription, .text-muted, .emptyText, .noPosts {
+  color: var(--vc-text-muted);
+}
+
+h1, h2, h3, h4, h5, h6, .postTitle, .postTitle a, .dropdown-item {
+  color: var(--vc-text) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+
+.dropdown-item:hover {
+  background-color: var(--vc-surface-subtle) !important;
+}
+
+/* 3. Fix React-Select Multi-Value Filter Pills (No more white-on-white!) */
+[class*="-control"] {
+  background-color: var(--vc-surface) !important;
+  border: 1px solid var(--vc-border) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+[class*="-multiValue"] {
+  background-color: var(--vc-surface-subtle) !important;
+  border: 1px solid var(--vc-border) !important;
+  border-radius: 6px !important;
+}
+
+[class*="-multiValue"] div {
+  color: var(--vc-text) !important;
+  font-weight: 500 !important;
+  font-size: 0.78rem !important;
+}
+
+[class*="-menu"] {
+  background-color: var(--vc-surface) !important;
+  border: 1px solid var(--vc-border) !important;
+  color: var(--vc-text) !important;
+}
+
+[class*="-option"] {
+  background-color: transparent !important;
+  color: var(--vc-text) !important;
+}
+
+[class*="-option"]:hover {
+  background-color: var(--vc-surface-subtle) !important;
+}
+
+[class*="-Input"] input, [class*="-placeholder"], [class*="-singleValue"] {
+  color: var(--vc-text) !important;
+}
+
+/* 4. Sleek Monochrome Kanban Roadmap Headers (Replaces bright blue/purple/green) */
+.postStatusHeader {
+  background-color: var(--vc-surface-subtle) !important;
+  color: var(--vc-text) !important;
+  border-bottom: 1px solid var(--vc-border) !important;
+  border-top-left-radius: 11px !important;
+  border-top-right-radius: 11px !important;
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.06em !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.postStatusHeader::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--vc-text);
+  display: inline-block;
+}
+
+/* 5. Tactile Buttons, Upvotes & Form Inputs */
+.btn-primary, button[type="submit"], .submitButton {
+  background-color: var(--vc-accent) !important;
+  border: 1px solid var(--vc-accent) !important;
+  color: var(--vc-accent-fg) !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  font-size: 0.85rem !important;
+}
+
+.likeButton, .upvoteButton, .btn-secondary, .btn-outline-secondary {
+  background-color: var(--vc-surface-subtle) !important;
+  border: 1px solid var(--vc-border) !important;
+  color: var(--vc-text) !important;
+  border-radius: 8px !important;
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+.likeButton.liked, .upvoteButton.upvoted {
+  background-color: var(--vc-accent) !important;
+  border-color: var(--vc-accent) !important;
+  color: var(--vc-accent-fg) !important;
+}
+
+input.form-control, select.form-control, textarea.form-control, input[type="text"], input[type="search"], input[type="date"], input[type="email"], input[type="password"], select {
+  background-color: var(--vc-surface-subtle) !important;
+  border: 1px solid var(--vc-border) !important;
+  border-radius: 8px !important;
+  color: var(--vc-text) !important;
+}
+
+.badge, .postStatus, .postBoardLabel {
+  background-color: var(--vc-surface-subtle) !important;
+  color: var(--vc-text) !important;
+  border: 1px solid var(--vc-border) !important;
+  border-radius: 9999px !important;
+}
+
+#vc-theme-toggle {
+  background-color: var(--vc-accent) !important;
+  color: var(--vc-accent-fg) !important;
+  border: 1px solid var(--vc-border) !important;
+  box-shadow: var(--vc-shadow) !important;
+}
+
+/* Bold dark heading text inside colored Roadmap headers */
+.postStatusHeader, .postStatusHeader * {
+  color: #09090b !important;
+  font-weight: 700 !important;
+}
+
+/* Bold dark black text for PLANNED, IN PROGRESS, COMPLETED */
+.roadmap .roadmapColumns .columnHeader .columnTitle {
+  color: #09090b !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+}
