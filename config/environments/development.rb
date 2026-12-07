@@ -1,4 +1,5 @@
 Rails.application.configure do
+  config.hosts << /.*\.lhr\.life/
   # Settings specified here will take precedence over those in config/application.rb.
 
   config.hosts << ".localhost:3000"
